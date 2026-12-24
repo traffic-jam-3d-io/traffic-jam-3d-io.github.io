@@ -6,13 +6,14 @@ interface Props {
   subtitle?: string;
   badge?: string;
   showUnblockedCta?: boolean;
+  breadcrumbLabel?: string;
 }
 
 const {
   h1,
   subtitle = 'Instant HTML5 highway racing. No downloads required on PC, Chromebook, or mobile.',
-  badge = 'Free Browser Racing',
   showUnblockedCta = true,
+  breadcrumbLabel,
 } = Astro.props;
 ---
 
@@ -30,7 +31,7 @@ const {
       {showUnblockedCta && (
         <a
           href="/unblocked/"
-          class="self-start sm:self-end px-4 py-2 rounded-lg bg-white hover:bg-sky-50 border border-slate-300 hover:border-brand-blue text-slate-800 hover:text-brand-blue text-xs font-bold uppercase tracking-wider transition-colors shadow-sm shrink-0"
+          class="self-start sm:self-end px-4 py-2 rounded-lg bg-white hover:bg-orange-50 border border-slate-300 hover:border-brand-orange text-slate-800 hover:text-brand-orange text-xs font-bold uppercase tracking-wider transition-colors shadow-sm shrink-0"
         >
           Play Unblocked
         </a>
@@ -59,7 +60,7 @@ const {
             <button
               id="play-launch-btn"
               type="button"
-              class="inline-flex items-center justify-center gap-2.5 px-10 py-4 rounded-full bg-brand-blue hover:bg-brand-blue-dark text-white font-extrabold text-lg sm:text-xl uppercase tracking-wider transition-all hover:scale-105 shadow-xl ring-4 ring-white/25"
+              class="inline-flex items-center justify-center gap-2.5 px-10 py-4 rounded-full bg-brand-orange hover:bg-brand-orange-dark text-white font-extrabold text-lg sm:text-xl uppercase tracking-wider transition-all hover:scale-105 shadow-xl ring-4 ring-white/25"
             >
               <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M8 5v14l11-7z" />
@@ -81,9 +82,9 @@ const {
         <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600">
           <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[11px] font-semibold text-slate-800">↑ ↓ ← → / WASD</span>
           <span>Steer</span>
-          <span class="px-2 py-0.5 rounded bg-amber-50 border border-amber-200 font-mono text-[11px] font-semibold text-amber-700">N</span>
+          <span class="px-2 py-0.5 rounded bg-orange-50 border border-orange-200 font-mono text-[11px] font-semibold text-brand-orange">N</span>
           <span>Nitro</span>
-          <span class="px-2 py-0.5 rounded bg-sky-50 border border-sky-200 font-mono text-[11px] font-semibold text-brand-blue">C</span>
+          <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[11px] font-semibold text-slate-800">C</span>
           <span>Camera</span>
         </div>
 
@@ -105,13 +106,21 @@ const {
           <button
             id="btn-share"
             type="button"
-            class="px-3.5 py-1.5 rounded-lg bg-brand-amber hover:bg-amber-600 text-xs font-bold text-white transition-colors"
+            class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-brand-orange text-xs font-bold text-white transition-colors"
           >
             Share
           </button>
         </div>
       </div>
     </div>
+
+    {breadcrumbLabel && (
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-500 pt-0.5">
+        <a href="/" class="hover:text-brand-orange transition-colors font-medium">Home</a>
+        <span class="text-slate-300">/</span>
+        <span class="text-slate-700 font-semibold">{breadcrumbLabel}</span>
+      </nav>
+    )}
   </div>
 </section>
 

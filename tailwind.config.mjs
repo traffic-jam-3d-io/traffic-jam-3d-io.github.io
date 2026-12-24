@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        'brand-blue': '#0284C7',
-        'brand-blue-dark': '#0369A1',
+        'brand-orange': '#EA580C',
+        'brand-orange-dark': '#C2410C',
         'brand-amber': '#F59E0B',
         'brand-canvas': '#F8FAFC',
       },

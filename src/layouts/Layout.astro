@@ -57,24 +57,23 @@ const ogImage = `${SITE_URL}/ScreenShot_2025-12-22_202312_056.webp`;
             height="36"
             class="w-9 h-9 rounded-xl object-cover shadow-sm border border-slate-200"
           />
-          <div class="flex flex-col leading-none">
-            <span class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">Traffic Jam 3D</span>
-            <span class="text-[11px] font-semibold tracking-wider text-brand-blue uppercase">Highway Racing</span>
-          </div>
+          <span class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 group-hover:text-brand-orange transition-colors">
+            Traffic Jam 3D
+          </span>
         </a>
 
         <nav class="hidden md:flex items-center gap-6" aria-label="Primary navigation">
           {HEADER_LINKS.map((item) => (
             <a
               href={item.href}
-              class="text-sm font-semibold text-slate-600 hover:text-brand-blue transition-colors"
+              class="text-sm font-semibold text-slate-600 hover:text-brand-orange transition-colors"
             >
               {item.label}
             </a>
           ))}
           <a
             href="#play-stage"
-            class="px-5 py-2 rounded-full bg-brand-blue hover:bg-brand-blue-dark text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
+            class="px-5 py-2 rounded-full bg-slate-900 hover:bg-brand-orange text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
           >
             Play Now
           </a>
@@ -95,13 +94,13 @@ const ogImage = `${SITE_URL}/ScreenShot_2025-12-22_202312_056.webp`;
 
       <div id="mobile-nav-panel" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-3 shadow-sm">
         {HEADER_LINKS.map((item) => (
-          <a href={item.href} class="block text-sm font-semibold text-slate-700 hover:text-brand-blue">
+          <a href={item.href} class="block text-sm font-semibold text-slate-700 hover:text-brand-orange">
             {item.label}
           </a>
         ))}
         <a
           href="#play-stage"
-          class="block text-center py-2.5 rounded-lg bg-brand-blue text-white font-bold text-xs uppercase tracking-wider"
+          class="block text-center py-2.5 rounded-lg bg-slate-900 hover:bg-brand-orange text-white font-bold text-xs uppercase tracking-wider transition-colors"
         >
           Play Now
         </a>
@@ -137,7 +136,7 @@ const ogImage = `${SITE_URL}/ScreenShot_2025-12-22_202312_056.webp`;
             <ul class="space-y-2 text-xs text-slate-600">
               {PLATFORM_LINKS.map((item) => (
                 <li>
-                  <a href={item.href} class="hover:text-brand-blue transition-colors">{item.label}</a>
+                  <a href={item.href} class="hover:text-brand-orange transition-colors">{item.label}</a>
                 </li>
               ))}
             </ul>
@@ -148,7 +147,7 @@ const ogImage = `${SITE_URL}/ScreenShot_2025-12-22_202312_056.webp`;
             <ul class="space-y-2 text-xs text-slate-600">
               {GUIDE_LINKS.map((item) => (
                 <li>
-                  <a href={item.href} class="hover:text-brand-blue transition-colors">{item.label}</a>
+                  <a href={item.href} class="hover:text-brand-orange transition-colors">{item.label}</a>
                 </li>
               ))}
             </ul>
@@ -157,10 +156,10 @@ const ogImage = `${SITE_URL}/ScreenShot_2025-12-22_202312_056.webp`;
           <div>
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">Info &amp; Legal</h3>
             <ul class="space-y-2 text-xs text-slate-600">
-              <li><a href="/" class="hover:text-brand-blue transition-colors">Home</a></li>
-              <li><a href="/privacy/" class="hover:text-brand-blue transition-colors">Privacy Policy</a></li>
-              <li><a href="/terms/" class="hover:text-brand-blue transition-colors">Terms of Use</a></li>
-              <li><a href="/contact/" class="hover:text-brand-blue transition-colors">Contact</a></li>
+              <li><a href="/" class="hover:text-brand-orange transition-colors">Home</a></li>
+              <li><a href="/privacy/" class="hover:text-brand-orange transition-colors">Privacy Policy</a></li>
+              <li><a href="/terms/" class="hover:text-brand-orange transition-colors">Terms of Use</a></li>
+              <li><a href="/contact/" class="hover:text-brand-orange transition-colors">Contact</a></li>
             </ul>
           </div>
         </div>
