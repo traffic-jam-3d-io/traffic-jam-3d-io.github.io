@@ -8,7 +8,7 @@ export const SITE_NAME = 'Traffic Jam 3D';
  */
 export const GAME_CONFIG = {
   localPath: '/game/index.html',
-  fallbackEmbedUrl: 'https://trafficjam3d.github.io/traffic-jam-3d/',
+  fallbackEmbedUrl: 'https://html5.gamedistribution.com/337302b23b5943d8bcfc501d81d50cdb/',
   coverImage: '/ScreenShot_2025-12-22_202312_056.webp',
 };
 

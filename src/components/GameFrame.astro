@@ -149,6 +149,10 @@ const {
         const res = await fetch(localPath, { method: 'HEAD' });
         if (res.ok) return localPath;
       } catch {}
+      if (fallbackEmbedUrl.includes('gamedistribution.com')) {
+        const sep = fallbackEmbedUrl.includes('?') ? '&' : '?';
+        return `${fallbackEmbedUrl}${sep}gd_sdk_referrer_url=${encodeURIComponent(window.location.href)}`;
+      }
       return fallbackEmbedUrl;
     }
 
