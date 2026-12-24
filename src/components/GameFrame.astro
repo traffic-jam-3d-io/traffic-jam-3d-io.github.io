@@ -1,4 +1,5 @@
 ---
+import localGame from './local-game.html?raw';
 import { GAME_CONFIG } from '../config/site';
 
 interface Props {
@@ -17,7 +18,6 @@ const {
   showUnblockedCta = false,
   breadcrumbLabel,
 } = Astro.props;
-const gameSrc = useLocalGame ? GAME_CONFIG.localPath : GAME_CONFIG.embedUrl;
 ---
 
 <section id="play-stage" class="w-full bg-gradient-to-b from-white to-brand-canvas border-b border-slate-200/80 pt-6 pb-8">
@@ -77,6 +77,17 @@ const gameSrc = useLocalGame ? GAME_CONFIG.localPath : GAME_CONFIG.embedUrl;
         </div>
 
         <!-- Lazy-Loaded Game Frame Container -->
+        <template id="game-template">
+          <iframe
+            id="game-iframe"
+            src={useLocalGame ? undefined : GAME_CONFIG.embedUrl}
+            srcdoc={useLocalGame ? localGame : undefined}
+            title={h1}
+            class="w-full h-full border-0"
+            allow="autoplay; fullscreen; gamepad"
+            allowfullscreen
+          ></iframe>
+        </template>
         <div id="game-mount" class="hidden w-full h-full"></div>
       </div>
 
@@ -129,7 +140,7 @@ const gameSrc = useLocalGame ? GAME_CONFIG.localPath : GAME_CONFIG.embedUrl;
   </div>
 </section>
 
-<script is:inline define:vars={{ gameSrc, gameTitle: h1 }}>
+<script is:inline define:vars={{ gameTitle: h1 }}>
   (function () {
     const viewport = document.getElementById('game-viewport');
     const cover = document.getElementById('game-cover');
@@ -140,8 +151,9 @@ const gameSrc = useLocalGame ? GAME_CONFIG.localPath : GAME_CONFIG.embedUrl;
     const shareBtn = document.getElementById('btn-share');
 
     function launchGame() {
-      if (!mount || !cover) return;
-      mount.innerHTML = `<iframe id="game-iframe" src="${gameSrc}" title="${gameTitle}" class="w-full h-full border-0" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>`;
+      const template = document.getElementById('game-template');
+      if (!mount || !cover || !template) return;
+      mount.replaceChildren(template.content.cloneNode(true));
       cover.classList.add('hidden');
       mount.classList.remove('hidden');
     }
@@ -157,14 +169,7 @@ const gameSrc = useLocalGame ? GAME_CONFIG.localPath : GAME_CONFIG.embedUrl;
       }
     });
 
-    restartBtn?.addEventListener('click', () => {
-      const iframe = document.getElementById('game-iframe');
-      if (iframe && iframe.src) {
-        iframe.src = iframe.src;
-      } else {
-        launchGame();
-      }
-    });
+    restartBtn?.addEventListener('click', launchGame);
 
     shareBtn?.addEventListener('click', async () => {
       const shareData = { title: gameTitle, url: window.location.href };
