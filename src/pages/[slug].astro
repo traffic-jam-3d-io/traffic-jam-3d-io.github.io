@@ -77,81 +77,82 @@ const jsonLd = {
   <GameFrame
     h1={page.h1}
     subtitle={page.subtitle}
-    badge={page.badge}
-    showUnblockedCta={page.showUnblockedCta !== false}
+    showUnblockedCta={page.showUnblockedCta === true}
     breadcrumbLabel={page.h1}
   />
 
-  <div class="max-w-5xl mx-auto px-4 py-10 space-y-10">
-    <!-- Main Tailored Content Sections -->
-    <div class="space-y-8">
-      {page.sections.map((sec, i) => (
-        <section class={`${i > 0 ? 'pt-8 border-t border-slate-200' : ''} space-y-4`}>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-            {sec.heading}
-          </h2>
-          {sec.paragraphs.map((p) => (
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">{p}</p>
-          ))}
-          {sec.bullets && (
-            <ul class="space-y-2 pt-1 text-sm text-slate-600 list-disc pl-5">
-              {sec.bullets.map((b) => (
-                <li>{b}</li>
-              ))}
-            </ul>
-          )}
-          {sec.table && (
-            <div class="overflow-x-auto pt-2 rounded-lg border border-slate-200 bg-white">
-              <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead>
-                  <tr class="border-b border-slate-200 bg-slate-50 text-slate-700 uppercase font-mono text-[11px]">
-                    {sec.table.headers.map((h) => (
-                      <th class="py-3 px-4">{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-200 text-slate-600">
-                  {sec.table.rows.map((row) => (
-                    <tr class="hover:bg-slate-50/70">
-                      {row.map((cell, idx) => (
-                        <td class={`py-3 px-4 ${idx === 0 ? 'font-bold text-slate-900' : ''}`}>{cell}</td>
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    <div class="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 space-y-10">
+      <!-- Main Tailored Content Sections -->
+      <div class="space-y-8">
+        {page.sections.map((sec, i) => (
+          <section class={`${i > 0 ? 'pt-8 border-t border-slate-200' : ''} space-y-4`}>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+              {sec.heading}
+            </h2>
+            {sec.paragraphs.map((p) => (
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed">{p}</p>
+            ))}
+            {sec.bullets && (
+              <ul class="space-y-2 pt-1 text-sm text-slate-600 list-disc pl-5">
+                {sec.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            )}
+            {sec.table && (
+              <div class="overflow-x-auto pt-2 rounded-lg border border-slate-200">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="border-b border-slate-200 bg-slate-50 text-slate-700 uppercase font-mono text-[11px]">
+                      {sec.table.headers.map((h) => (
+                        <th class="py-3 px-4">{h}</th>
                       ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 text-slate-600">
+                    {sec.table.rows.map((row) => (
+                      <tr class="hover:bg-slate-50/70">
+                        {row.map((cell, idx) => (
+                          <td class={`py-3 px-4 ${idx === 0 ? 'font-semibold text-slate-900' : ''}`}>{cell}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
+        ))}
+      </div>
+
+      <!-- FAQs -->
+      <section class="pt-8 border-t border-slate-200 space-y-4">
+        <h2 class="text-xl font-bold text-slate-900">Frequently Asked Questions</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {page.faqs.map((faq) => (
+            <div class="space-y-1">
+              <h3 class="font-semibold text-slate-900 text-sm sm:text-base">{faq.q}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">{faq.a}</p>
             </div>
-          )}
-        </section>
-      ))}
+          ))}
+        </div>
+      </section>
+
+      <!-- Related Editions & Guides -->
+      <section class="pt-6 border-t border-slate-200 space-y-3">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">More Traffic Jam 3D Editions &amp; Guides</h2>
+        <div class="flex flex-wrap gap-2">
+          {related.map((item) => (
+            <a
+              href={`/${item.slug}/`}
+              class="px-3.5 py-2 rounded-md bg-slate-100 hover:bg-slate-900 text-slate-800 hover:text-white text-xs font-medium transition-colors"
+            >
+              {item.h1}
+            </a>
+          ))}
+        </div>
+      </section>
     </div>
-
-    <!-- FAQs -->
-    <section class="pt-8 border-t border-slate-200 space-y-4">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Frequently Asked Questions</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {page.faqs.map((faq) => (
-          <div class="space-y-1.5">
-            <h3 class="font-bold text-slate-900 text-sm sm:text-base">{faq.q}</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">{faq.a}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-
-    <!-- Related Editions & Guides -->
-    <section class="pt-8 border-t border-slate-200 space-y-3">
-      <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">More Traffic Jam 3D Editions &amp; Guides</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        {related.map((item) => (
-          <a
-            href={`/${item.slug}/`}
-            class="px-4 py-3 rounded-lg bg-white border border-slate-200 hover:border-brand-orange transition-colors"
-          >
-            <div class="font-semibold text-slate-900 hover:text-brand-orange text-sm">{item.h1}</div>
-          </a>
-        ))}
-      </div>
-    </section>
   </div>
 </Layout>

@@ -5,32 +5,56 @@ import { SITE_URL, PLATFORM_LINKS, GUIDE_LINKS } from '../config/site';
 
 const pageTitle = 'Traffic Jam 3D – Play Free Online Highway Racing Game';
 const pageDesc =
-  'Play Traffic Jam 3D free in your browser. Weave through busy highway traffic at 100+ km/h, hit Nitro boosts, unlock 20 cars, and complete all 80 Career levels with no downloads.';
+  'Play Traffic Jam 3D free in your browser. Learn how to play, beat all 80 Career levels (300 PR & 400 PR gates), farm high scores above 100 km/h, and unlock all 20 cars.';
 
 const controls = [
-  { key: '↑ / W', action: 'Accelerate on highway straightaways' },
-  { key: '↓ / S', action: 'Brake before tight truck gaps' },
-  { key: '← → / A D', action: 'Quick lane changes & near-misses' },
-  { key: 'N', action: 'Trigger Nitro (NOS) speed boost' },
-  { key: 'C', action: 'Switch camera (chase / hood / cockpit)' },
+  { key: '↑ / W', action: 'Accelerate and maintain 100+ km/h bonus speed' },
+  { key: '↓ / S', action: 'Brake before tight box-truck or bus gaps' },
+  { key: '← → / A D', action: 'Tap to change lanes smoothly without oversteering' },
+  { key: 'N', action: 'Activate Nitro (NOS) boost on clear straightaways' },
+  { key: 'C', action: 'Switch camera view (chase, hood, or cockpit)' },
+];
+
+const scoreMultipliers = [
+  { trigger: 'High-Speed Driving (100+ km/h)', effect: 'Continuous distance score & coin rate bonus', bestMode: 'Infinite & Time Against' },
+  { trigger: 'Close Pass (Near-Miss)', effect: 'Instant cash & point bonus per vehicle skimmed', bestMode: 'All scoring modes' },
+  { trigger: 'Near-Miss Combo Chain', effect: 'Multiplies each consecutive close pass within 2–3s', bestMode: 'Infinite Two-Way' },
+  { trigger: 'Oncoming Lane Driving', effect: 'Extra risk multiplier while driving against traffic', bestMode: 'Two-Way Highway' },
+  { trigger: 'Early Checkpoint Finish (10s+ left)', effect: 'Bonus gold coin reward on Career stages', bestMode: 'Career Mode (80 levels)' },
+];
+
+const careerMilestones = [
+  { stage: 'Levels 1 – 20', prGate: '90 – 160 PR', goalType: 'Checkpoints & Distance', tip: 'Upgrade Brakes + Handling on starter car; skip buying every cheap sedan.' },
+  { stage: 'Levels 21 – 49', prGate: '170 – 290 PR', goalType: 'Score Targets & Timed Runs', tip: 'Jump to a mid-tier coupe; save Nitro strictly for final 300m sprints.' },
+  { stage: 'Level 50 (Major Wall)', prGate: '300 PR Required', goalType: 'High-Speed Checkpoint Gate', tip: 'Farm Infinite Two-Way to buy a 290+ PR GT car and tune Engine/Nitro.' },
+  { stage: 'Levels 51 – 79', prGate: '310 – 390 PR', goalType: 'Dense Night & Two-Way Traffic', tip: 'Switch camera to chase view (press C) to read slow trucks two lanes ahead.' },
+  { stage: 'Level 80 (Final Stage)', prGate: '400 PR Required', goalType: 'Master Highway Gauntlet', tip: 'Requires top-tier hypercar upgrades; tap brakes early instead of swerving blind.' },
 ];
 
 const faqs = [
   {
-    q: 'How do you play Traffic Jam 3D?',
-    a: 'Use the Arrow keys or WASD to accelerate, brake, and change lanes. Press N to activate Nitro boost and C to switch camera views. Dodge vehicles, hit checkpoints, and pass closely above 100 km/h to earn bonus coins.',
+    q: 'What is the highest score in Traffic Jam 3D?',
+    a: 'Traffic Jam 3D has no hard maximum score cap in Infinite Mode. Your score keeps climbing for as long as you survive without crashing, with top community runs exceeding 200,000+ points by combining 100+ km/h speed, oncoming-lane driving, and chained near-miss combos.',
   },
   {
-    q: 'How many levels and cars are in Traffic Jam 3D?',
-    a: 'Career Mode features 80 levels with increasing speed and Performance Rating (PR) milestones (300 PR for Level 50, 400 PR for Level 80). The garage includes 20 unlockable cars scaling up to a 1,000,000-coin supercar.',
+    q: 'How do you beat all 80 Career levels in Traffic Jam 3D?',
+    a: 'Focus on meeting Performance Rating (PR) gates—especially 300 PR for Level 50 and 400 PR for Level 80—by skipping redundant low-tier cars and investing in Brakes, Handling, and Engine upgrades on one strong car per tier.',
   },
   {
-    q: 'What is the fastest way to earn coins?',
-    a: 'Play Infinite Mode with Two-Way traffic enabled, stay above 100 km/h, drive in oncoming lanes when clear, and chain close near-miss passes for multiplied coin payouts.',
+    q: 'What is the fastest way to earn coins without mods?',
+    a: 'Select Infinite Mode with Two-Way traffic on the Highway map, keep speed above 100 km/h, drive in oncoming lanes when visibility is clear, and chain close overtakes. Avoid Free Mode when farming because it awards zero coins.',
   },
   {
-    q: 'Can I play Traffic Jam 3D on PC and mobile without downloading?',
-    a: 'Yes. Traffic Jam 3D runs directly in desktop and mobile browsers via HTML5/WebGL with zero downloads required.',
+    q: 'How many cars can you unlock in Traffic Jam 3D?',
+    a: 'The browser garage includes 20 unlockable cars, scaling from starter compact hatchbacks up to a 1,000,000-coin hypercar, each customizable with engine, brake, handling, Nitro, paint, and wheel upgrades.',
+  },
+  {
+    q: 'Why does my car crash when switching lanes at high speed?',
+    a: 'Holding Left or Right too long causes late oversteer into adjacent trucks. Use short directional taps, upgrade Handling early, and watch oncoming headlights or turn signals before committing to a gap.',
+  },
+  {
+    q: 'Can I play Traffic Jam 3D free on PC and mobile without downloading?',
+    a: 'Yes. Traffic Jam 3D runs natively in desktop and mobile browsers via HTML5/WebGL with zero downloads, accounts, or plugins required.',
   },
 ];
 
@@ -47,7 +71,7 @@ const jsonLd = {
       gamePlatform: 'Web Browser',
       playMode: 'SinglePlayer',
       url: `${SITE_URL}/`,
-      image: `${SITE_URL}/og-image.png`,
+      image: `${SITE_URL}/ScreenShot_2025-12-22_202312_056.webp`,
       offers: {
         '@type': 'Offer',
         price: '0',
@@ -72,21 +96,21 @@ const jsonLd = {
 <Layout title={pageTitle} description={pageDesc} canonicalPath="/" jsonLd={jsonLd}>
   <GameFrame
     h1="Traffic Jam 3D"
-    subtitle="Weave through congested highways, trigger Nitro boosts, unlock 20 cars, and beat all 80 Career levels—free in your browser."
-    badge="3D Highway Racing"
-    showUnblockedCta={true}
+    subtitle="Weave through busy highways, trigger Nitro boosts, unlock 20 cars, and beat all 80 Career levels—free in your browser."
+    showUnblockedCta={false}
   />
 
   <div class="max-w-6xl mx-auto px-4 py-8 space-y-8">
-    <!-- Main Game Description (Clean Full-Width Classic Game Portal Layout) -->
-    <div class="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 space-y-8">
+    <!-- Main Game Description & Strategy Guide -->
+    <div class="bg-white rounded-xl border border-slate-200 p-6 sm:p-8 space-y-10">
+      <!-- 1. About + Screenshots -->
       <article class="space-y-4">
         <h2 class="text-2xl font-bold text-slate-900">About Traffic Jam 3D</h2>
         <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-          <strong>Traffic Jam 3D</strong> is a 3D browser highway racing game where quick lane changes and speed control decide every run. Weave past sedans, box trucks, and buses while chaining close overtakes above 100 km/h to build coin multipliers.
+          <strong>Traffic Jam 3D</strong> is a fast-paced 3D browser highway racing game built around split-second lane weaving, high-speed overtakes, and garage progression. Players race across Highway, Desert, and City roads in morning, sunset, or night lighting, choosing between One-Way and high-payout Two-Way traffic.
         </p>
         <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-          Spend your earnings in the garage to upgrade engine power, braking force, steering responsiveness, and Nitro capacity—or save for faster cars needed to clear Career Mode Performance Rating (PR) gates such as Level 50 (300 PR) and Level 80 (400 PR).
+          With <strong>80 Career levels</strong>, <strong>4 distinct game modes</strong>, and <strong>20 unlockable vehicles</strong> scaling up to a 1,000,000-coin supercar, Traffic Jam 3D rewards clean braking and aggressive near-miss combos far more than driving slowly in a single lane.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
@@ -98,23 +122,36 @@ const jsonLd = {
           />
           <img
             src="/ScreenShot_2025-12-22_202234_673.webp"
-            alt="Traffic Jam 3D high speed overtake view"
+            alt="Traffic Jam 3D career level selection and PR requirements"
             loading="lazy"
             class="rounded-lg border border-slate-200 aspect-video object-cover w-full"
           />
           <img
             src="/ScreenShot_2025-12-22_202312_056.webp"
-            alt="Traffic Jam 3D desert and city road modes"
+            alt="Traffic Jam 3D title screen and racing graphics"
             loading="lazy"
             class="rounded-lg border border-slate-200 aspect-video object-cover w-full"
           />
         </div>
       </article>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-slate-200">
-        <!-- Controls -->
+      <!-- 2. How to Play + Controls -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-slate-200">
         <article class="space-y-3">
-          <h2 class="text-xl font-bold text-slate-900">Controls</h2>
+          <h2 class="text-xl font-bold text-slate-900">How to Play Traffic Jam 3D</h2>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            Getting started takes under 30 seconds directly in your browser. Follow these four steps for your first runs:
+          </p>
+          <ol class="space-y-2 text-sm text-slate-600 list-decimal pl-5">
+            <li><strong class="text-slate-900">Pick your mode:</strong> Start in Career Mode (Level 1) to learn traffic pacing, or jump into Infinite Mode once you want faster coin payouts.</li>
+            <li><strong class="text-slate-900">Choose your camera:</strong> Press <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">C</code> right away—chase view gives the widest horizon to spot slow buses and trucks two lanes ahead.</li>
+            <li><strong class="text-slate-900">Hold 100+ km/h:</strong> Keep accelerating smoothly and skim closely past cars to trigger near-miss coin bonuses without clipping bumpers.</li>
+            <li><strong class="text-slate-900">Upgrade between runs:</strong> Invest early coins into Brakes and Handling before chasing maximum top speed.</li>
+          </ol>
+        </article>
+
+        <article class="space-y-3">
+          <h2 class="text-xl font-bold text-slate-900">Keyboard Controls</h2>
           <table class="w-full text-sm border-collapse">
             <tbody class="divide-y divide-slate-200">
               {controls.map((c) => (
@@ -126,21 +163,94 @@ const jsonLd = {
             </tbody>
           </table>
         </article>
+      </div>
 
-        <!-- Game Modes -->
+      <!-- 3. How to Win & Beat All 80 Career Levels -->
+      <article class="pt-8 border-t border-slate-200 space-y-4">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">How to Win &amp; Beat All 80 Career Levels</h2>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          To beat all 80 levels in Traffic Jam 3D Career Mode, you must balance crash-free driving with your car’s <strong>Performance Rating (PR)</strong>. Every mission ends immediately on a single collision, and key progression walls—most notably <strong>300 PR at Level 50</strong> and <strong>400 PR at Level 80</strong>—lock out under-upgraded cars until you tune or upgrade your garage.
+        </p>
+
+        <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-700 uppercase font-mono text-[11px]">
+                <th class="py-3 px-4">Career Stage</th>
+                <th class="py-3 px-4">PR Requirement</th>
+                <th class="py-3 px-4">Mission Focus</th>
+                <th class="py-3 px-4">Winning Tip</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-600">
+              {careerMilestones.map((row) => (
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-slate-900 whitespace-nowrap">{row.stage}</td>
+                  <td class="py-3 px-4 font-mono text-xs text-slate-900 whitespace-nowrap">{row.prGate}</td>
+                  <td class="py-3 px-4">{row.goalType}</td>
+                  <td class="py-3 px-4">{row.tip}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 4. How to Get a High Score & What Is the Highest Score? -->
+      <article class="pt-8 border-t border-slate-200 space-y-4">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">How to Get a High Score (and What Is the Highest Score?)</h2>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          <strong>There is no fixed maximum score in Traffic Jam 3D.</strong> In Infinite Mode, your score scales continuously until you crash, with skilled browser players regularly pushing past 100,000–200,000+ points in a single Two-Way Highway session. Playing overly safe in the slow lane earns minimal points; high scores come from stacking all four built-in multipliers at once:
+        </p>
+
+        <div class="overflow-x-auto rounded-lg border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-700 uppercase font-mono text-[11px]">
+                <th class="py-3 px-4">Scoring Mechanic</th>
+                <th class="py-3 px-4">Score &amp; Coin Impact</th>
+                <th class="py-3 px-4">Best Mode</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-slate-600">
+              {scoreMultipliers.map((m) => (
+                <tr>
+                  <td class="py-3 px-4 font-semibold text-slate-900">{m.trigger}</td>
+                  <td class="py-3 px-4">{m.effect}</td>
+                  <td class="py-3 px-4 whitespace-nowrap">{m.bestMode}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 5. Pro Driving Strategies & Game Modes -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-slate-200">
         <article class="space-y-3">
-          <h2 class="text-xl font-bold text-slate-900">Game Modes</h2>
+          <h2 class="text-xl font-bold text-slate-900">Pro Driving Strategies &amp; Upgrade Order</h2>
           <ul class="space-y-2.5 text-sm text-slate-600 list-disc pl-5">
-            <li><strong class="text-slate-900">Career Mode (80 Levels):</strong> Checkpoint timers, point targets, and distance missions. Crashes end the run immediately.</li>
-            <li><strong class="text-slate-900">Infinite Mode:</strong> Endless highway driving—best mode for Two-Way 100+ km/h coin farming.</li>
-            <li><strong class="text-slate-900">Time Against:</strong> Start with 100 seconds and earn bonus seconds for every clean pass.</li>
-            <li><strong class="text-slate-900">Free Mode:</strong> No timers or crash penalties for testing cars (no coin payouts).</li>
+            <li><strong class="text-slate-900">Skip filler cars:</strong> Do not buy all 20 cars sequentially. Jump two tiers at a time so your coins reach a 300+ PR supercar twice as fast.</li>
+            <li><strong class="text-slate-900">Brakes &amp; Handling first:</strong> Extra top speed causes crashes if your steering feels heavy. Max Handling and Brakes before the final Engine tier.</li>
+            <li><strong class="text-slate-900">Read tall trucks early:</strong> Box trucks and buses hide smaller cars directly ahead of them—never swing blind behind a truck at 180+ km/h.</li>
+            <li><strong class="text-slate-900">Tap, don’t hold steering:</strong> Short rhythmic taps on Arrow/WASD keep your car centered inside narrow gaps.</li>
+            <li><strong class="text-slate-900">Save Nitro for straightaways:</strong> Press <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">N</code> only after confirming two open lanes ahead, especially near Career checkpoints.</li>
+          </ul>
+        </article>
+
+        <article class="space-y-3">
+          <h2 class="text-xl font-bold text-slate-900">All 4 Game Modes Explained</h2>
+          <ul class="space-y-2.5 text-sm text-slate-600 list-disc pl-5">
+            <li><strong class="text-slate-900">Career Mode (80 Levels):</strong> Structured campaign with checkpoint clocks, distance objectives, and PR walls. Finishing 10 seconds early awards bonus gold.</li>
+            <li><strong class="text-slate-900">Infinite Mode:</strong> Endless highway survival—the #1 mode for farming coins once you can chain Two-Way near-misses reliably.</li>
+            <li><strong class="text-slate-900">Time Against:</strong> Starts with 100 seconds on the timer and grants extra seconds for clean high-speed overtakes.</li>
+            <li><strong class="text-slate-900">Free Mode:</strong> Zero timers and zero crash penalties for testing handling on new purchases (awards zero coins).</li>
           </ul>
         </article>
       </div>
 
-      <!-- FAQs -->
-      <article class="pt-6 border-t border-slate-200 space-y-4">
+      <!-- 6. FAQs -->
+      <article class="pt-8 border-t border-slate-200 space-y-4">
         <h2 class="text-xl font-bold text-slate-900">Frequently Asked Questions</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           {faqs.map((faq) => (
@@ -152,7 +262,7 @@ const jsonLd = {
         </div>
       </article>
 
-      <!-- Compact Horizontal Internal Links (Editions & Guides) -->
+      <!-- 7. Compact Horizontal Internal Links -->
       <article class="pt-6 border-t border-slate-200 space-y-4">
         <div class="space-y-2">
           <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">Play Editions</h2>

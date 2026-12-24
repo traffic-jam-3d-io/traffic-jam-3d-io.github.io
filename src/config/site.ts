@@ -21,11 +21,10 @@ export const HEADER_LINKS: NavLink[] = [
   { href: '/all-cars/', label: 'All Cars' },
   { href: '/money-tips/', label: 'Money Tips' },
   { href: '/new-version/', label: '80 Levels' },
-  { href: '/online/', label: 'Full Screen' },
+  { href: '/2027/', label: '2027 Edition' },
 ];
 
 export const PLATFORM_LINKS: NavLink[] = [
-  { href: '/unblocked/', label: 'Traffic Jam 3D Unblocked' },
   { href: '/poki/', label: 'Traffic Jam 3D Poki' },
   { href: '/crazygames/', label: 'Traffic Jam 3D CrazyGames' },
   { href: '/freezenova/', label: 'Traffic Jam 3D FreezeNova' },
@@ -35,6 +34,7 @@ export const PLATFORM_LINKS: NavLink[] = [
 ];
 
 export const GUIDE_LINKS: NavLink[] = [
+  { href: '/2027/', label: 'Traffic Jam 3D 2027 Edition' },
   { href: '/online/', label: 'Play Online & Full Screen' },
   { href: '/all-cars/', label: 'All 20 Cars & PR Guide' },
   { href: '/money-tips/', label: 'Fast Money & Near-Miss Tips' },
