@@ -3,6 +3,7 @@ import { GAME_CONFIG } from '../config/site';
 
 interface Props {
   h1: string;
+  useLocalGame?: boolean;
   subtitle?: string;
   badge?: string;
   showUnblockedCta?: boolean;
@@ -11,10 +12,12 @@ interface Props {
 
 const {
   h1,
+  useLocalGame = false,
   subtitle = 'Instant HTML5 highway racing. No downloads required on PC, Chromebook, or mobile.',
   showUnblockedCta = false,
   breadcrumbLabel,
 } = Astro.props;
+const gameSrc = useLocalGame ? GAME_CONFIG.localPath : GAME_CONFIG.embedUrl;
 ---
 
 <section id="play-stage" class="w-full bg-gradient-to-b from-white to-brand-canvas border-b border-slate-200/80 pt-6 pb-8">
@@ -126,7 +129,7 @@ const {
   </div>
 </section>
 
-<script is:inline define:vars={{ localPath: GAME_CONFIG.localPath, fallbackEmbedUrl: GAME_CONFIG.fallbackEmbedUrl, gameTitle: h1 }}>
+<script is:inline define:vars={{ gameSrc, gameTitle: h1 }}>
   (function () {
     const viewport = document.getElementById('game-viewport');
     const cover = document.getElementById('game-cover');
@@ -136,26 +139,9 @@ const {
     const restartBtn = document.getElementById('btn-restart');
     const shareBtn = document.getElementById('btn-share');
 
-    let activeSrc = '';
-
-    async function resolveGameSrc() {
-      try {
-        const res = await fetch(localPath, { method: 'HEAD' });
-        if (res.ok) return localPath;
-      } catch {}
-      if (fallbackEmbedUrl.includes('gamedistribution.com')) {
-        const sep = fallbackEmbedUrl.includes('?') ? '&' : '?';
-        return `${fallbackEmbedUrl}${sep}gd_sdk_referrer_url=${encodeURIComponent(window.location.href)}`;
-      }
-      return fallbackEmbedUrl;
-    }
-
-    async function launchGame() {
-      if (!activeSrc) {
-        activeSrc = await resolveGameSrc();
-      }
+    function launchGame() {
       if (!mount || !cover) return;
-      mount.innerHTML = `<iframe id="game-iframe" src="${activeSrc}" title="${gameTitle}" class="w-full h-full border-0" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>`;
+      mount.innerHTML = `<iframe id="game-iframe" src="${gameSrc}" title="${gameTitle}" class="w-full h-full border-0" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>`;
       cover.classList.add('hidden');
       mount.classList.remove('hidden');
     }

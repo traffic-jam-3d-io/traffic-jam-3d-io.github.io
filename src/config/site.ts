@@ -1,14 +1,9 @@
 export const SITE_URL = 'https://traffic-jam-3d-io.github.io';
 export const SITE_NAME = 'Traffic Jam 3D';
 
-/**
- * Self-hosted first: drop your local build into `public/game/index.html` and it
- * automatically loads locally with zero third-party iframe overhead.
- * Until local files are added, `fallbackEmbedUrl` keeps the game playable out of the box.
- */
 export const GAME_CONFIG = {
   localPath: '/game/index.html',
-  fallbackEmbedUrl: 'https://trafficjam3d.github.io/traffic-jam-3d/',
+  embedUrl: 'https://trafficjam3d.github.io/traffic-jam-3d/',
   coverImage: '/ScreenShot_2025-12-22_202312_056.webp',
 };
 
