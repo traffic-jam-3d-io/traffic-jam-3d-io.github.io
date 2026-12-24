@@ -11,7 +11,7 @@ interface Props {
 const { title, description, canonicalPath = Astro.url.pathname, jsonLd } = Astro.props;
 const normalizedPath = canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`;
 const canonicalUrl = new URL(normalizedPath, SITE_URL).toString();
-const ogImage = `${SITE_URL}/og-image.png`;
+const ogImage = `${SITE_URL}/ScreenShot_2025-12-22_202312_056.webp`;
 ---
 
 <!doctype html>
@@ -50,9 +50,13 @@ const ogImage = `${SITE_URL}/og-image.png`;
     <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/90">
       <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
         <a href="/" class="flex items-center gap-2.5 group">
-          <div class="w-9 h-9 rounded-xl bg-brand-blue text-white flex items-center justify-center font-black text-sm tracking-tight shadow-sm">
-            TJ
-          </div>
+          <img
+            src="/logo.png"
+            alt="Traffic Jam 3D logo"
+            width="36"
+            height="36"
+            class="w-9 h-9 rounded-xl object-cover shadow-sm border border-slate-200"
+          />
           <div class="flex flex-col leading-none">
             <span class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">Traffic Jam 3D</span>
             <span class="text-[11px] font-semibold tracking-wider text-brand-blue uppercase">Highway Racing</span>
@@ -114,7 +118,13 @@ const ogImage = `${SITE_URL}/og-image.png`;
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
           <div class="space-y-3">
             <a href="/" class="inline-flex items-center gap-2.5">
-              <span class="w-8 h-8 rounded-lg bg-brand-blue text-white flex items-center justify-center font-black text-xs">TJ</span>
+              <img
+                src="/logo.png"
+                alt="Traffic Jam 3D logo"
+                width="32"
+                height="32"
+                class="w-8 h-8 rounded-lg object-cover border border-slate-200"
+              />
               <span class="font-extrabold text-slate-900 tracking-tight">Traffic Jam 3D</span>
             </a>
             <p class="text-xs text-slate-500 leading-relaxed">
