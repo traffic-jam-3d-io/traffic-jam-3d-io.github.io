@@ -27,11 +27,11 @@ const {
       <p class="text-xs sm:text-sm text-slate-600">{subtitle}</p>
     </div>
 
-    <!-- 16:9 Cinema Game Card -->
-    <div class="rounded-xl bg-white p-2 border border-slate-200">
+    <!-- 16:9 Flush-Edge Cinema Game Card -->
+    <div class="rounded-xl bg-white border border-slate-200 overflow-hidden">
       <div
         id="game-viewport"
-        class="relative min-h-[260px] sm:min-h-0 sm:aspect-video w-full bg-slate-950 rounded-lg overflow-hidden group"
+        class="relative min-h-[260px] sm:min-h-0 sm:aspect-video w-full bg-slate-950 overflow-hidden group"
       >
         <!-- Click-to-Play Cover Overlay (Blurred Backdrop + Centered Game Icon Card) -->
         <div id="game-cover" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-900 z-20 overflow-hidden">
@@ -78,7 +78,7 @@ const {
       </div>
 
       <!-- Integrated Toolbar Bar inside Card -->
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 px-1.5 pb-1">
+      <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-t border-slate-200">
         <div class="hidden sm:flex flex-wrap items-center gap-2 text-xs text-slate-600">
           <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[11px] font-semibold text-slate-800">↑ ↓ ← → / WASD</span>
           <span>Steer</span>
