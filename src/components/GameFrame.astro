@@ -153,7 +153,9 @@ const {
     function launchGame() {
       const template = document.getElementById('game-template');
       if (!mount || !cover || !template) return;
-      mount.replaceChildren(template.content.cloneNode(true));
+      const frame = template.content.querySelector('iframe').cloneNode(true);
+      frame.addEventListener('restart-game', launchGame);
+      mount.replaceChildren(frame);
       cover.classList.add('hidden');
       mount.classList.remove('hidden');
     }

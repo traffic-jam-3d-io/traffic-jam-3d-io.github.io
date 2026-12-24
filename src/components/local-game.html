@@ -14,10 +14,35 @@
       var gameInstance = UnityLoader.instantiate("gameContainer", "Build/TrafficJam3D-build-4.json", {onProgress: UnityProgress,Module:{onRuntimeInitialized: function() {UnityProgress(gameInstance, "complete")}}});
     </script>
 
+    <style>
+      #reward-notice { position: fixed; inset: 0; z-index: 1000; background: #0f172a;
+        color: white; font: 16px/1.45 system-ui, sans-serif; overflow: auto; text-align: center; }
+      #reward-notice section { max-width: 30rem; margin: auto; padding: 1rem; }
+      #reward-notice h2 { font-size: 1.35rem; margin: .5rem 0; }
+      #reward-notice p { margin: .5rem 0 1rem; }
+      #reward-notice button { background: #fb923c; color: #0f172a; padding: .8rem 1.25rem;
+        border: 0; border-radius: .6rem; font: inherit; font-weight: bold; cursor: pointer; }
+      #reward-notice:not([hidden]) { display: grid; }
+    </style>
 </head>
 <body style="overflow:hidden;">
     <div class="webgl-content">
         <div id="gameContainer" style="width: 900px; height: 600px; margin: auto"></div>
     </div>
+    <div id="reward-notice" hidden role="alertdialog" aria-modal="true" aria-labelledby="reward-heading" aria-describedby="reward-help">
+      <section>
+        <h2 id="reward-heading">Video rewards are unavailable</h2>
+        <p id="reward-help">Earn cash by racing to unlock cars. Restarting takes you back to the garage and may discard an unfinished race.</p>
+        <button type="button" id="return-to-garage">Restart and return to garage</button>
+      </section>
+    </div>
+    <script>
+      const restart = document.getElementById('return-to-garage');
+      window.addEventListener('reward-unavailable', () => {
+        document.getElementById('reward-notice').hidden = false;
+        restart.focus();
+      });
+      restart.addEventListener('click', () => window.frameElement.dispatchEvent(new Event('restart-game')));
+    </script>
 </body>
 </html>

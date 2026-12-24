@@ -23,7 +23,10 @@ function _SDK_PreloadAd(){
 function _SDK_ShowAd(adType){
   var rewarded=adType && Pointer_stringify(adType)==="rewarded";
   setTimeout(function(){
-    if(rewarded)SendMessage("GameDistribution","RewardedVideoFailureCallback");
+    if(rewarded){
+      window.dispatchEvent(new Event("reward-unavailable"));
+      SendMessage("GameDistribution","RewardedVideoFailureCallback");
+    }
     SendMessage("GameDistribution","ResumeGameCallback");
   },0);
 }
