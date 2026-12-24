@@ -7,7 +7,7 @@ export default {
         'brand-orange': '#EA580C',
         'brand-orange-dark': '#C2410C',
         'brand-amber': '#F59E0B',
-        'brand-canvas': '#F8FAFC',
+        'brand-canvas': '#F1F5F9',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],

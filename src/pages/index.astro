@@ -77,21 +77,23 @@ const jsonLd = {
     showUnblockedCta={true}
   />
 
-  <div class="max-w-6xl mx-auto px-4 py-8 space-y-10">
-    <!-- Subtle Single-Line Game Metadata Strip (No SaaS KPI Cards) -->
-    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pb-5 border-b border-slate-200 text-xs sm:text-sm text-slate-600">
-      <span><strong class="text-slate-900 font-semibold">Genre:</strong> 3D Highway Racing</span>
-      <span><strong class="text-slate-900 font-semibold">Career:</strong> 80 Levels</span>
-      <span><strong class="text-slate-900 font-semibold">Garage:</strong> 20 Cars</span>
-      <span><strong class="text-slate-900 font-semibold">Modes:</strong> Career, Infinite, Time Against, Free</span>
-      <span><strong class="text-slate-900 font-semibold">Tracks:</strong> Highway, Desert, City</span>
+  <div class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+    <!-- Lively Lightweight Tag Bar (No Heavy KPI Boxes) -->
+    <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+      <span class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-800">🏁 3D Highway Racing</span>
+      <span class="px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-800">🏆 80 Career Levels</span>
+      <span class="px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800">🚗 20 Unlockable Cars</span>
+      <span class="px-3 py-1.5 rounded-full bg-sky-50 border border-sky-200/80 text-sky-800">⚡ 4 Game Modes</span>
+      <span class="px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700">🛣️ Highway • Desert • City</span>
     </div>
 
-    <!-- Main Editorial + Clean Text Directory -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-      <div class="lg:col-span-8 space-y-8">
+    <!-- Main Editorial + Lively Game Directory -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 space-y-8">
         <article class="space-y-4">
-          <h2 class="text-2xl font-extrabold text-slate-900">About Traffic Jam 3D</h2>
+          <h2 class="text-2xl font-extrabold text-slate-900 pl-3 border-l-4 border-emerald-500">
+            About Traffic Jam 3D
+          </h2>
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
             <strong class="text-slate-900">Traffic Jam 3D</strong> is a fast-paced 3D browser highway racing game where split-second lane changes decide every run. Accelerate past sedans, box trucks, and buses while chaining close overtakes above 100 km/h to stack coin multipliers.
           </p>
@@ -104,31 +106,33 @@ const jsonLd = {
               src="/ScreenShot_2025-12-22_202156_681.webp"
               alt="Traffic Jam 3D highway traffic weaving screenshot"
               loading="lazy"
-              class="rounded-lg border border-slate-200 aspect-video object-cover w-full"
+              class="rounded-xl border border-slate-200 aspect-video object-cover w-full"
             />
             <img
               src="/ScreenShot_2025-12-22_202234_673.webp"
               alt="Traffic Jam 3D high speed overtake view"
               loading="lazy"
-              class="rounded-lg border border-slate-200 aspect-video object-cover w-full"
+              class="rounded-xl border border-slate-200 aspect-video object-cover w-full"
             />
             <img
               src="/ScreenShot_2025-12-22_202312_056.webp"
               alt="Traffic Jam 3D desert and city road modes"
               loading="lazy"
-              class="rounded-lg border border-slate-200 aspect-video object-cover w-full"
+              class="rounded-xl border border-slate-200 aspect-video object-cover w-full"
             />
           </div>
         </article>
 
         <!-- Controls & Modes -->
-        <article class="pt-6 border-t border-slate-200 space-y-4">
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Controls &amp; Game Modes</h2>
+        <article class="pt-6 border-t border-slate-100 space-y-4">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 pl-3 border-l-4 border-amber-500">
+            Controls &amp; Game Modes
+          </h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {controls.map((c) => (
-              <div class="flex items-center justify-between gap-3 py-2.5 px-3 rounded-lg bg-white border border-slate-200">
+              <div class="flex items-center justify-between gap-3 py-2.5 px-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
                 <span class="text-xs sm:text-sm text-slate-700">{c.action}</span>
-                <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-xs font-bold text-slate-900 shrink-0">
+                <span class="px-2 py-0.5 rounded-md bg-white border border-slate-300 font-mono text-xs font-bold text-slate-900 shrink-0">
                   {c.key}
                 </span>
               </div>
@@ -142,59 +146,69 @@ const jsonLd = {
             <li><strong class="text-slate-900">Free Mode:</strong> No timers and no crash penalties—ideal for testing new supercars (note: Free Mode does not pay coins).</li>
           </ul>
         </article>
+
+        <!-- FAQs inside clean white editorial flow -->
+        <article class="pt-6 border-t border-slate-100 space-y-4">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 pl-3 border-l-4 border-sky-500">
+            Traffic Jam 3D FAQ
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {faqs.map((faq) => (
+              <div class="space-y-1.5">
+                <h3 class="font-bold text-slate-900 text-sm sm:text-base">{faq.q}</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </article>
       </div>
 
-      <!-- Right Clean Editorial Directory (No Nested Pill Boxes) -->
-      <aside class="lg:col-span-4 space-y-8 lg:pl-6 lg:border-l lg:border-slate-200">
-        <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200">
-            Play Editions
+      <!-- Right Sidebar with Game Thumbnails & Clean Rhythm -->
+      <aside class="lg:col-span-4 space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 space-y-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>Play Editions</span>
           </h3>
-          <ul class="divide-y divide-slate-200/70">
+          <div class="divide-y divide-slate-100">
             {PLATFORM_LINKS.map((item) => (
-              <li>
-                <a
-                  href={item.href}
-                  class="block py-2.5 text-sm font-medium text-slate-700 hover:text-brand-orange transition-colors"
-                >
+              <a
+                href={item.href}
+                class="flex items-center gap-3 py-2.5 group"
+              >
+                <img
+                  src="/logo.png"
+                  alt=""
+                  width="32"
+                  height="32"
+                  loading="lazy"
+                  class="w-8 h-8 rounded-lg object-cover border border-slate-200 shrink-0"
+                />
+                <span class="text-sm font-semibold text-slate-800 group-hover:text-emerald-600 transition-colors">
                   {item.label}
-                </a>
-              </li>
+                </span>
+              </a>
             ))}
-          </ul>
+          </div>
         </div>
 
-        <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200">
-            Garage &amp; Strategy Guides
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 space-y-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span>Garage &amp; Strategy Guides</span>
           </h3>
-          <ul class="divide-y divide-slate-200/70">
+          <div class="divide-y divide-slate-100">
             {GUIDE_LINKS.map((item) => (
-              <li>
-                <a
-                  href={item.href}
-                  class="block py-2.5 text-sm font-medium text-slate-700 hover:text-brand-orange transition-colors"
-                >
-                  {item.label}
-                </a>
-              </li>
+              <a
+                href={item.href}
+                class="block py-2.5 text-sm font-semibold text-slate-700 hover:text-amber-600 transition-colors"
+              >
+                {item.label}
+              </a>
             ))}
-          </ul>
+          </div>
         </div>
       </aside>
-    </section>
-
-    <!-- FAQs -->
-    <section class="pt-8 border-t border-slate-200 space-y-4">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Traffic Jam 3D FAQ</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {faqs.map((faq) => (
-          <div class="space-y-1.5">
-            <h3 class="font-bold text-slate-900 text-sm sm:text-base">{faq.q}</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">{faq.a}</p>
-          </div>
-        ))}
-      </div>
     </section>
   </div>
 </Layout>
