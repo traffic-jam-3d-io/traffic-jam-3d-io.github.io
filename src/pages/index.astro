@@ -77,35 +77,20 @@ const jsonLd = {
     showUnblockedCta={true}
   />
 
-  <div class="max-w-6xl mx-auto px-4 py-12 space-y-10">
-    <!-- Clean Stat Cards -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1">
-        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Career Campaign</div>
-        <div class="text-2xl font-extrabold text-brand-orange">80 Levels</div>
-        <p class="text-xs text-slate-500">Checkpoints, distance &amp; score targets</p>
-      </div>
-      <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1">
-        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Garage Roster</div>
-        <div class="text-2xl font-extrabold text-slate-900">20 Cars</div>
-        <p class="text-xs text-slate-500">Engine, brakes, handling &amp; Nitro upgrades</p>
-      </div>
-      <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1">
-        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Game Modes</div>
-        <div class="text-2xl font-extrabold text-amber-600">4 Modes</div>
-        <p class="text-xs text-slate-500">Career, Infinite, Time Against &amp; Free</p>
-      </div>
-      <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-1">
-        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Environments</div>
-        <div class="text-2xl font-extrabold text-slate-900">3 Tracks</div>
-        <p class="text-xs text-slate-500">Highway, Desert &amp; City • Day/Sunset/Night</p>
-      </div>
-    </section>
+  <div class="max-w-6xl mx-auto px-4 py-8 space-y-10">
+    <!-- Subtle Single-Line Game Metadata Strip (No SaaS KPI Cards) -->
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pb-5 border-b border-slate-200 text-xs sm:text-sm text-slate-600">
+      <span><strong class="text-slate-900 font-semibold">Genre:</strong> 3D Highway Racing</span>
+      <span><strong class="text-slate-900 font-semibold">Career:</strong> 80 Levels</span>
+      <span><strong class="text-slate-900 font-semibold">Garage:</strong> 20 Cars</span>
+      <span><strong class="text-slate-900 font-semibold">Modes:</strong> Career, Infinite, Time Against, Free</span>
+      <span><strong class="text-slate-900 font-semibold">Tracks:</strong> Highway, Desert, City</span>
+    </div>
 
-    <!-- Main Editorial + Directory Grid -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-8 space-y-6">
-        <article class="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+    <!-- Main Editorial + Clean Text Directory -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-8 space-y-8">
+        <article class="space-y-4">
           <h2 class="text-2xl font-extrabold text-slate-900">About Traffic Jam 3D</h2>
           <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
             <strong class="text-slate-900">Traffic Jam 3D</strong> is a fast-paced 3D browser highway racing game where split-second lane changes decide every run. Accelerate past sedans, box trucks, and buses while chaining close overtakes above 100 km/h to stack coin multipliers.
@@ -119,31 +104,31 @@ const jsonLd = {
               src="/ScreenShot_2025-12-22_202156_681.webp"
               alt="Traffic Jam 3D highway traffic weaving screenshot"
               loading="lazy"
-              class="rounded-xl border border-slate-200 aspect-video object-cover w-full"
+              class="rounded-lg border border-slate-200 aspect-video object-cover w-full"
             />
             <img
               src="/ScreenShot_2025-12-22_202234_673.webp"
               alt="Traffic Jam 3D high speed overtake view"
               loading="lazy"
-              class="rounded-xl border border-slate-200 aspect-video object-cover w-full"
+              class="rounded-lg border border-slate-200 aspect-video object-cover w-full"
             />
             <img
               src="/ScreenShot_2025-12-22_202312_056.webp"
               alt="Traffic Jam 3D desert and city road modes"
               loading="lazy"
-              class="rounded-xl border border-slate-200 aspect-video object-cover w-full"
+              class="rounded-lg border border-slate-200 aspect-video object-cover w-full"
             />
           </div>
         </article>
 
-        <!-- Controls Card (SuperLiquidSoccer-style clarity) -->
-        <article class="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+        <!-- Controls & Modes -->
+        <article class="pt-6 border-t border-slate-200 space-y-4">
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Controls &amp; Game Modes</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {controls.map((c) => (
-              <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="flex items-center justify-between gap-3 py-2.5 px-3 rounded-lg bg-white border border-slate-200">
                 <span class="text-xs sm:text-sm text-slate-700">{c.action}</span>
-                <span class="px-2.5 py-1 rounded-md bg-white border border-slate-300 font-mono text-xs font-bold text-slate-900 shrink-0">
+                <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-xs font-bold text-slate-900 shrink-0">
                   {c.key}
                 </span>
               </div>
@@ -159,44 +144,52 @@ const jsonLd = {
         </article>
       </div>
 
-      <!-- Right Directory Sidebar -->
-      <aside class="lg:col-span-4 space-y-5">
-        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-brand-orange">Play Editions</h3>
-          <div class="flex flex-col gap-2">
+      <!-- Right Clean Editorial Directory (No Nested Pill Boxes) -->
+      <aside class="lg:col-span-4 space-y-8 lg:pl-6 lg:border-l lg:border-slate-200">
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200">
+            Play Editions
+          </h3>
+          <ul class="divide-y divide-slate-200/70">
             {PLATFORM_LINKS.map((item) => (
-              <a
-                href={item.href}
-                class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-brand-orange hover:bg-orange-50/50 text-xs font-semibold text-slate-700 hover:text-brand-orange transition-colors"
-              >
-                {item.label}
-              </a>
+              <li>
+                <a
+                  href={item.href}
+                  class="block py-2.5 text-sm font-medium text-slate-700 hover:text-brand-orange transition-colors"
+                >
+                  {item.label}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
-        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-600">Garage &amp; Strategy Guides</h3>
-          <div class="flex flex-col gap-2">
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200">
+            Garage &amp; Strategy Guides
+          </h3>
+          <ul class="divide-y divide-slate-200/70">
             {GUIDE_LINKS.map((item) => (
-              <a
-                href={item.href}
-                class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 text-xs font-semibold text-slate-700 hover:text-amber-700 transition-colors"
-              >
-                {item.label}
-              </a>
+              <li>
+                <a
+                  href={item.href}
+                  class="block py-2.5 text-sm font-medium text-slate-700 hover:text-brand-orange transition-colors"
+                >
+                  {item.label}
+                </a>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </aside>
     </section>
 
     <!-- FAQs -->
-    <section class="space-y-4">
+    <section class="pt-8 border-t border-slate-200 space-y-4">
       <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Traffic Jam 3D FAQ</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {faqs.map((faq) => (
-          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2">
+          <div class="space-y-1.5">
             <h3 class="font-bold text-slate-900 text-sm sm:text-base">{faq.q}</h3>
             <p class="text-sm text-slate-600 leading-relaxed">{faq.a}</p>
           </div>
