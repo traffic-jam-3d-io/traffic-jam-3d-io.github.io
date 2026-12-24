@@ -44,32 +44,43 @@ const {
         id="game-viewport"
         class="relative aspect-video w-full bg-slate-950 rounded-lg overflow-hidden group"
       >
-        <!-- Click-to-Play Cover Overlay -->
-        <div id="game-cover" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950 z-20">
+        <!-- Click-to-Play Cover Overlay (Blurred Backdrop + Centered Game Icon Card) -->
+        <div id="game-cover" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-900 z-20 overflow-hidden">
           <img
-            src={GAME_CONFIG.coverImage}
-            alt={`${h1} gameplay highway preview`}
-            width="1280"
-            height="720"
-            loading="eager"
-            class="absolute inset-0 w-full h-full object-cover opacity-65 transition-transform duration-500 group-hover:scale-105"
+            src="/logo.png"
+            alt=""
+            aria-hidden="true"
+            class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-45"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-slate-950/40"></div>
+          <div class="absolute inset-0 bg-slate-950/55"></div>
 
-          <div class="relative z-30 text-center space-y-2.5 px-4 mt-28 sm:mt-36">
+          <div class="relative z-30 flex flex-col items-center text-center gap-4 px-6">
+            <img
+              src="/logo.png"
+              alt={`${h1} game icon`}
+              width="120"
+              height="120"
+              loading="eager"
+              class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-2 border-white/25 shadow-xl"
+            />
+            <div class="space-y-1">
+              <div class="text-white font-extrabold text-xl sm:text-2xl tracking-tight">
+                {h1}
+              </div>
+              <p class="text-xs text-slate-300">
+                Instant HTML5 • No Download Required
+              </p>
+            </div>
             <button
               id="play-launch-btn"
               type="button"
-              class="inline-flex items-center justify-center gap-2.5 px-9 py-3.5 rounded-lg bg-slate-950/85 hover:bg-slate-900 backdrop-blur-md border border-white/35 text-white font-bold text-base sm:text-lg uppercase tracking-wider transition-colors"
+              class="inline-flex items-center justify-center gap-2 px-9 py-3 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base uppercase tracking-wider transition-colors"
             >
               <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M8 5v14l11-7z" />
               </svg>
               <span>Play Now</span>
             </button>
-            <p class="text-[11px] font-medium uppercase tracking-widest text-white/80">
-              Arrow Keys / WASD • N for Nitro
-            </p>
           </div>
         </div>
 
