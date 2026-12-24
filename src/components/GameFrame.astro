@@ -31,7 +31,7 @@ const {
     <div class="rounded-xl bg-white p-2 border border-slate-200">
       <div
         id="game-viewport"
-        class="relative aspect-video w-full bg-slate-950 rounded-lg overflow-hidden group"
+        class="relative min-h-[260px] sm:min-h-0 sm:aspect-video w-full bg-slate-950 rounded-lg overflow-hidden group"
       >
         <!-- Click-to-Play Cover Overlay (Blurred Backdrop + Centered Game Icon Card) -->
         <div id="game-cover" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-900 z-20 overflow-hidden">
@@ -43,27 +43,27 @@ const {
           />
           <div class="absolute inset-0 bg-slate-950/55"></div>
 
-          <div class="relative z-30 flex flex-col items-center text-center gap-4 px-6">
+          <div class="relative z-30 flex flex-col items-center text-center gap-2.5 sm:gap-4 px-4 py-4">
             <img
               src="/logo.png"
               alt={`${h1} game icon`}
               width="120"
               height="120"
               loading="eager"
-              class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover border-2 border-white/25 shadow-xl"
+              class="w-16 h-16 sm:w-28 sm:h-28 rounded-xl sm:rounded-2xl object-cover border-2 border-white/25 shadow-xl"
             />
-            <div class="space-y-1">
-              <div class="text-white font-extrabold text-xl sm:text-2xl tracking-tight">
+            <div class="space-y-0.5 sm:space-y-1">
+              <div class="text-white font-extrabold text-lg sm:text-2xl tracking-tight leading-tight">
                 {h1}
               </div>
-              <p class="text-xs text-slate-300">
+              <p class="text-[11px] sm:text-xs text-slate-300">
                 Instant HTML5 • No Download Required
               </p>
             </div>
             <button
               id="play-launch-btn"
               type="button"
-              class="inline-flex items-center justify-center gap-2 px-9 py-3 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base uppercase tracking-wider transition-colors"
+              class="inline-flex items-center justify-center gap-2 px-7 py-2.5 sm:px-9 sm:py-3 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm sm:text-base uppercase tracking-wider transition-colors"
             >
               <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M8 5v14l11-7z" />
@@ -79,7 +79,7 @@ const {
 
       <!-- Integrated Toolbar Bar inside Card -->
       <div class="flex flex-wrap items-center justify-between gap-3 pt-3 px-1.5 pb-1">
-        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+        <div class="hidden sm:flex flex-wrap items-center gap-2 text-xs text-slate-600">
           <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[11px] font-semibold text-slate-800">↑ ↓ ← → / WASD</span>
           <span>Steer</span>
           <span class="px-2 py-0.5 rounded bg-orange-50 border border-orange-200 font-mono text-[11px] font-semibold text-brand-orange">N</span>

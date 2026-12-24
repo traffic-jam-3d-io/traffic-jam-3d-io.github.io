@@ -438,7 +438,7 @@ export const SUB_PAGES: SubPageData[] = [
   },
   {
     slug: 'online',
-    metaTitle: 'Traffic Jam 3D Online – Play Free Full Screen in Browser',
+    metaTitle: 'Traffic Jam 3D Online – Play Full Screen (60 FPS WebGL)',
     metaDescription:
       'Play Traffic Jam 3D online in full screen for free. Zero downloads, instant HTML5 WebGL launch, 60 FPS optimization tips, and all 80 highway racing levels.',
     h1: 'Traffic Jam 3D Online (Full Screen)',
