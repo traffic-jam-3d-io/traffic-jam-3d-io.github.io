@@ -8,11 +8,12 @@ const pageDesc =
   'Play Traffic Jam 3D free in your browser. Learn how to play, beat all 80 Career levels (300 PR & 400 PR gates), farm high scores above 100 km/h, and unlock all 20 cars.';
 
 const controls = [
-  { key: '↑ / W', action: 'Accelerate and maintain 100+ km/h bonus speed' },
+  { key: '↑ / W', action: 'Accelerate and hold 100+ km/h bonus speed' },
   { key: '↓ / S', action: 'Brake before tight box-truck or bus gaps' },
   { key: '← → / A D', action: 'Tap to change lanes smoothly without oversteering' },
   { key: 'N', action: 'Activate Nitro (NOS) boost on clear straightaways' },
-  { key: 'C', action: 'Switch camera view (chase, hood, or cockpit)' },
+  { key: 'C', action: 'Toggle between first-person cockpit and third-person chase view' },
+  { key: 'E', action: 'Sound the horn or flash headlights at slower traffic' },
 ];
 
 const scoreMultipliers = [
@@ -53,6 +54,10 @@ const faqs = [
     a: 'Holding Left or Right too long causes late oversteer into adjacent trucks. Use short directional taps, upgrade Handling early, and watch oncoming headlights or turn signals before committing to a gap.',
   },
   {
+    q: 'Is there a multiplayer or two-player mode in Traffic Jam 3D?',
+    a: 'No. Traffic Jam 3D is strictly a single-player browser game with no online multiplayer lobbies or local two-player split-screen mode.',
+  },
+  {
     q: 'Can I play Traffic Jam 3D free on PC and mobile without downloading?',
     a: 'Yes. Traffic Jam 3D runs natively in desktop and mobile browsers via HTML5/WebGL with zero downloads, accounts, or plugins required.',
   },
@@ -70,6 +75,10 @@ const jsonLd = {
       operatingSystem: 'Web Browser',
       gamePlatform: 'Web Browser',
       playMode: 'SinglePlayer',
+      author: {
+        '@type': 'Organization',
+        name: 'TongXing-Studio',
+      },
       url: `${SITE_URL}/`,
       image: `${SITE_URL}/ScreenShot_2025-12-22_202312_056.webp`,
       offers: {
@@ -107,10 +116,10 @@ const jsonLd = {
       <article class="space-y-4">
         <h2 class="text-2xl font-bold text-slate-900">About Traffic Jam 3D</h2>
         <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-          <strong>Traffic Jam 3D</strong> is a fast-paced 3D browser highway racing game built around split-second lane weaving, high-speed overtakes, and garage progression. Players race across Highway, Desert, and City roads in morning, sunset, or night lighting, choosing between One-Way and high-payout Two-Way traffic.
+          <strong>Traffic Jam 3D</strong>, developed by <strong>TongXing-Studio</strong>, is a fast-paced 3D HTML5/WebGL highway racing game built around split-second lane weaving, high-speed overtakes, and garage progression. Players race across Highway, Desert, and City roads in morning, sunset, or night lighting, choosing between One-Way and high-payout Two-Way traffic.
         </p>
         <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-          With <strong>80 Career levels</strong>, <strong>4 distinct game modes</strong>, and <strong>20 unlockable vehicles</strong> scaling up to a 1,000,000-coin supercar, Traffic Jam 3D rewards clean braking and aggressive near-miss combos far more than driving slowly in a single lane.
+          With <strong>80 Career levels</strong> (from checkpoint sprints on Level 1 to scoring 5,000 points in 75 seconds on Level 4 and covering 4 km in 110 seconds on Level 6), <strong>4 game modes</strong>, and <strong>20 unlockable vehicles</strong> customized across <strong>Engine, Auxiliary Equipment, Paint, and Wheels</strong>, the game rewards clean braking and aggressive near-miss combos far more than cruising in a slow lane.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
@@ -248,6 +257,17 @@ const jsonLd = {
           </ul>
         </article>
       </div>
+
+      <!-- 5.5 Balanced Review (E-E-A-T Pros & Trade-offs) -->
+      <article class="pt-8 border-t border-slate-200 space-y-3">
+        <h2 class="text-xl font-bold text-slate-900">What Stands Out — and Where It Gets Tough</h2>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          Traffic Jam 3D shines in how immediately it drops you into crisp, low-latency highway traffic without bloated menus, and being able to toggle between cockpit immersion and third-person chase visibility (<code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">C</code>) keeps high-speed passes fair.
+        </p>
+        <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+          The main friction point is the mid-to-late coin grind between the <strong>300 PR</strong> (Level 50) and <strong>400 PR</strong> (Level 80) gates if you stick strictly to safe One-Way roads. Because there is no damage bar—any bad graze ends a Career or Infinite attempt instantly—learning Two-Way oncoming lane bursts is essential to keep progression brisk.
+        </p>
+      </article>
 
       <!-- 6. FAQs -->
       <article class="pt-8 border-t border-slate-200 space-y-4">
