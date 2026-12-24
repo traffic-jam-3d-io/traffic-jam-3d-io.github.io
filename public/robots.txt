@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://traffic-jam-3d-io.github.io/sitemap.xml

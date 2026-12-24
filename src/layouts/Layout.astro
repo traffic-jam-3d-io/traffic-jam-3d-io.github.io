@@ -1,0 +1,176 @@
+---
+import { SITE_URL, SITE_NAME, HEADER_LINKS, PLATFORM_LINKS, GUIDE_LINKS } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, canonicalPath = Astro.url.pathname, jsonLd } = Astro.props;
+const normalizedPath = canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`;
+const canonicalUrl = new URL(normalizedPath, SITE_URL).toString();
+const ogImage = `${SITE_URL}/og-image.png`;
+---
+
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/icon-192x192.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+  </head>
+  <body class="bg-brand-dark text-slate-200 antialiased min-h-screen flex flex-col font-sans">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-50 bg-brand-dark/95 backdrop-blur-md border-b border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-brand-yellow text-black flex items-center justify-center font-black text-base tracking-tight">
+            TJ
+          </div>
+          <div class="flex flex-col leading-none">
+            <span class="text-base sm:text-lg font-black tracking-tight text-white">TRAFFIC JAM</span>
+            <span class="text-[11px] font-bold tracking-[0.2em] text-brand-yellow">3D RACING</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6" aria-label="Primary navigation">
+          {HEADER_LINKS.map((item) => (
+            <a
+              href={item.href}
+              class="text-xs font-semibold uppercase tracking-wider text-slate-300 hover:text-brand-yellow transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href="#play-stage"
+            class="px-5 py-2 rounded-full bg-brand-yellow hover:bg-yellow-300 text-black text-xs font-extrabold uppercase tracking-wider transition-colors"
+          >
+            Play Now
+          </a>
+        </nav>
+
+        <button
+          id="mobile-nav-toggle"
+          type="button"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          class="md:hidden p-2 rounded-lg bg-brand-surface border border-slate-800 text-slate-200"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-nav-panel" class="hidden md:hidden border-t border-slate-800 bg-brand-surface px-4 py-4 space-y-3">
+        {HEADER_LINKS.map((item) => (
+          <a href={item.href} class="block text-sm font-semibold text-slate-200 hover:text-brand-yellow">
+            {item.label}
+          </a>
+        ))}
+        <a
+          href="#play-stage"
+          class="block text-center py-2.5 rounded-lg bg-brand-yellow text-black font-extrabold text-xs uppercase tracking-wider"
+        >
+          Play Now
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 bg-[#090C12] mt-16">
+      <div class="max-w-6xl mx-auto px-4 py-12 space-y-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
+          <div class="space-y-3">
+            <a href="/" class="inline-flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-lg bg-brand-yellow text-black flex items-center justify-center font-black text-sm">TJ</span>
+              <span class="font-black text-white tracking-tight">TRAFFIC JAM 3D</span>
+            </a>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Play Traffic Jam 3D free in your browser. Weave through highway traffic at 100+ km/h, trigger Nitro boosts, unlock 20 cars, and beat all 80 Career levels.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Play Editions</h3>
+            <ul class="space-y-2 text-xs text-slate-400">
+              {PLATFORM_LINKS.map((item) => (
+                <li>
+                  <a href={item.href} class="hover:text-brand-yellow transition-colors">{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Guides &amp; Garage</h3>
+            <ul class="space-y-2 text-xs text-slate-400">
+              {GUIDE_LINKS.map((item) => (
+                <li>
+                  <a href={item.href} class="hover:text-brand-cyan transition-colors">{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Info &amp; Legal</h3>
+            <ul class="space-y-2 text-xs text-slate-400">
+              <li><a href="/" class="hover:text-white transition-colors">Home</a></li>
+              <li><a href="/privacy/" class="hover:text-white transition-colors">Privacy Policy</a></li>
+              <li><a href="/terms/" class="hover:text-white transition-colors">Terms of Use</a></li>
+              <li><a href="/contact/" class="hover:text-white transition-colors">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-slate-500">
+          <p>© 2026 Traffic Jam 3D Portal. Free browser highway racing hub.</p>
+          <p class="text-slate-600">All game trademarks belong to their respective owners.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      const btn = document.getElementById('mobile-nav-toggle');
+      const panel = document.getElementById('mobile-nav-panel');
+      if (btn && panel) {
+        btn.addEventListener('click', () => {
+          const hidden = panel.classList.toggle('hidden');
+          btn.setAttribute('aria-expanded', String(!hidden));
+        });
+      }
+    </script>
+  </body>
+</html>

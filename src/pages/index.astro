@@ -1,0 +1,187 @@
+---
+import Layout from '../layouts/Layout.astro';
+import GameFrame from '../components/GameFrame.astro';
+import { SITE_URL, PLATFORM_LINKS, GUIDE_LINKS } from '../config/site';
+
+const pageTitle = 'Traffic Jam 3D – Play Free Online Highway Racing Game';
+const pageDesc =
+  'Play Traffic Jam 3D free in your browser. Weave through busy highway traffic at 100+ km/h, hit Nitro boosts, unlock 20 cars, and complete all 80 Career levels with no downloads.';
+
+const faqs = [
+  {
+    q: 'How do you play Traffic Jam 3D?',
+    a: 'Use the Arrow keys or WASD to accelerate, brake, and change lanes. Press N to activate Nitro boost and C to switch camera views. Dodge vehicles, hit checkpoints, and pass closely above 100 km/h to earn bonus coins.',
+  },
+  {
+    q: 'How many levels and cars are in Traffic Jam 3D?',
+    a: 'Career Mode features 80 levels with increasing speed and Performance Rating (PR) milestones (300 PR for Level 50, 400 PR for Level 80). The garage includes 20 unlockable cars scaling up to a 1,000,000-coin supercar.',
+  },
+  {
+    q: 'What is the fastest way to earn coins?',
+    a: 'Play Infinite Mode with Two-Way traffic enabled, stay above 100 km/h, drive in oncoming lanes when clear, and chain close near-miss passes for multiplied coin payouts.',
+  },
+  {
+    q: 'Can I play Traffic Jam 3D on PC and mobile without downloading?',
+    a: 'Yes. Traffic Jam 3D runs directly in desktop and mobile browsers via HTML5/WebGL with zero downloads required.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'VideoGame',
+      name: 'Traffic Jam 3D',
+      description: pageDesc,
+      genre: ['Racing', 'Driving', 'Arcade'],
+      applicationCategory: 'Game',
+      operatingSystem: 'Web Browser',
+      gamePlatform: 'Web Browser',
+      playMode: 'SinglePlayer',
+      url: `${SITE_URL}/`,
+      image: `${SITE_URL}/og-image.png`,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<Layout title={pageTitle} description={pageDesc} canonicalPath="/" jsonLd={jsonLd}>
+  <GameFrame
+    h1="Traffic Jam 3D"
+    subtitle="Weave through congested highways, trigger Nitro boosts, unlock 20 cars, and beat all 80 Career levels—free in your browser."
+    badge="3D Highway Racing"
+    showUnblockedCta={true}
+  />
+
+  <div class="max-w-6xl mx-auto px-4 py-12 space-y-12">
+    <!-- Quick Highlights Grid -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="p-5 rounded-xl bg-brand-surface border border-slate-800 space-y-1">
+        <div class="text-xs font-mono uppercase text-slate-400">Career Campaign</div>
+        <div class="text-2xl font-black text-brand-yellow">80 Levels</div>
+        <p class="text-xs text-slate-400">Checkpoints, distance &amp; score targets</p>
+      </div>
+      <div class="p-5 rounded-xl bg-brand-surface border border-slate-800 space-y-1">
+        <div class="text-xs font-mono uppercase text-slate-400">Garage Roster</div>
+        <div class="text-2xl font-black text-white">20 Cars</div>
+        <p class="text-xs text-slate-400">Engine, brakes, handling &amp; Nitro upgrades</p>
+      </div>
+      <div class="p-5 rounded-xl bg-brand-surface border border-slate-800 space-y-1">
+        <div class="text-xs font-mono uppercase text-slate-400">Game Modes</div>
+        <div class="text-2xl font-black text-brand-cyan">4 Modes</div>
+        <p class="text-xs text-slate-400">Career, Infinite, Time Against &amp; Free</p>
+      </div>
+      <div class="p-5 rounded-xl bg-brand-surface border border-slate-800 space-y-1">
+        <div class="text-xs font-mono uppercase text-slate-400">Environments</div>
+        <div class="text-2xl font-black text-white">3 Tracks</div>
+        <p class="text-xs text-slate-400">Highway, Desert &amp; City • Day/Sunset/Night</p>
+      </div>
+    </section>
+
+    <!-- Core Gameplay Guide -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-8 space-y-6">
+        <article class="p-6 sm:p-8 rounded-2xl bg-brand-surface border border-slate-800 space-y-4">
+          <h2 class="text-2xl font-black text-white">About Traffic Jam 3D</h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            <strong class="text-white">Traffic Jam 3D</strong> is a fast-paced 3D browser highway racing game where split-second lane changes decide every run. Accelerate past sedans, box trucks, and buses while chaining close overtakes above 100 km/h to stack coin multipliers.
+          </p>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+            Between runs, spend your earnings in the garage to tune engine power, braking force, steering responsiveness, and Nitro capacity—or save up for faster vehicles required to pass Career Mode Performance Rating (PR) gates like Level 50 (300 PR) and Level 80 (400 PR).
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <img
+              src="/ScreenShot_2025-12-22_202156_681.webp"
+              alt="Traffic Jam 3D highway traffic weaving screenshot"
+              loading="lazy"
+              class="rounded-xl border border-slate-800 aspect-video object-cover w-full"
+            />
+            <img
+              src="/ScreenShot_2025-12-22_202234_673.webp"
+              alt="Traffic Jam 3D high speed overtake view"
+              loading="lazy"
+              class="rounded-xl border border-slate-800 aspect-video object-cover w-full"
+            />
+            <img
+              src="/ScreenShot_2025-12-22_202312_056.webp"
+              alt="Traffic Jam 3D desert and city road modes"
+              loading="lazy"
+              class="rounded-xl border border-slate-800 aspect-video object-cover w-full"
+            />
+          </div>
+        </article>
+
+        <article class="p-6 sm:p-8 rounded-2xl bg-brand-surface border border-slate-800 space-y-4">
+          <h2 class="text-xl sm:text-2xl font-black text-white">Game Modes &amp; Winning Strategies</h2>
+          <ul class="space-y-3 text-sm text-slate-300 list-disc pl-5">
+            <li><strong class="text-white">Career Mode (80 Levels):</strong> Complete checkpoint timers, point targets, and distance missions. Crashes end the run immediately, so upgrade brakes early.</li>
+            <li><strong class="text-white">Infinite Mode:</strong> Drive as far as possible without crashing. Enable Two-Way traffic and hold 100+ km/h to farm coins rapidly.</li>
+            <li><strong class="text-white">Time Against:</strong> Start with 100 seconds on the clock and earn bonus seconds for every clean high-speed pass.</li>
+            <li><strong class="text-white">Free Mode:</strong> No timers and no crash penalties—ideal for testing new supercars (note: Free Mode does not pay coins).</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Right Directory Sidebar -->
+      <aside class="lg:col-span-4 space-y-5">
+        <div class="p-5 rounded-2xl bg-brand-surface border border-slate-800 space-y-3">
+          <h3 class="text-sm font-black uppercase tracking-wider text-brand-yellow">Play Editions</h3>
+          <div class="flex flex-col gap-2">
+            {PLATFORM_LINKS.map((item) => (
+              <a
+                href={item.href}
+                class="px-3.5 py-2.5 rounded-lg bg-brand-dark border border-slate-800 hover:border-brand-yellow/60 text-xs font-semibold text-slate-200 hover:text-white transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-brand-surface border border-slate-800 space-y-3">
+          <h3 class="text-sm font-black uppercase tracking-wider text-brand-cyan">Garage &amp; Strategy Guides</h3>
+          <div class="flex flex-col gap-2">
+            {GUIDE_LINKS.map((item) => (
+              <a
+                href={item.href}
+                class="px-3.5 py-2.5 rounded-lg bg-brand-dark border border-slate-800 hover:border-brand-cyan/60 text-xs font-semibold text-slate-200 hover:text-white transition-colors"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- FAQs -->
+    <section class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-black text-white">Traffic Jam 3D FAQ</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {faqs.map((faq) => (
+          <div class="p-5 rounded-xl bg-brand-surface border border-slate-800 space-y-2">
+            <h3 class="font-bold text-white text-sm sm:text-base">{faq.q}</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</Layout>
