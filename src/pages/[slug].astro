@@ -139,6 +139,34 @@ const jsonLd = {
         </div>
       </section>
 
+      <!-- Clean Bottom CTA Bar (Routes Equity to Home / & /unblocked/) -->
+      <section class="pt-6 border-t border-slate-200">
+        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-0.5">
+            <h2 class="text-base font-bold text-slate-900">Ready to Hit the Highway?</h2>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Jump straight into the main edition or open the school-friendly browser version.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a
+              href="/"
+              class="px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold uppercase tracking-wider transition-colors"
+            >
+              Play Traffic Jam 3D
+            </a>
+            {page.slug !== 'unblocked' && (
+              <a
+                href="/unblocked/"
+                class="px-5 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold uppercase tracking-wider transition-colors"
+              >
+                Play Unblocked
+              </a>
+            )}
+          </div>
+        </div>
+      </section>
+
       <!-- Related Editions & Guides -->
       <section class="pt-6 border-t border-slate-200 space-y-3">
         <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">More Traffic Jam 3D Editions &amp; Guides</h2>
