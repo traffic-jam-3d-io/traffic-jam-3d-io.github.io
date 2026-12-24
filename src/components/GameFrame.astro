@@ -16,101 +16,103 @@ const {
 } = Astro.props;
 ---
 
-<section id="play-stage" class="relative w-full bg-gradient-to-b from-[#131822] via-brand-dark to-brand-dark border-b border-slate-800/80 pt-8 pb-10">
+<section id="play-stage" class="w-full bg-gradient-to-b from-white to-brand-canvas border-b border-slate-200/80 pt-7 pb-9">
   <div class="max-w-6xl mx-auto px-4 space-y-5">
     <!-- Title Row -->
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
       <div class="space-y-1.5">
-        <span class="inline-block px-2.5 py-0.5 rounded bg-brand-yellow/15 text-brand-yellow border border-brand-yellow/30 text-[11px] font-bold uppercase tracking-wider">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-50 text-brand-blue border border-sky-200 text-[11px] font-bold uppercase tracking-wider">
           {badge}
         </span>
-        <h1 class="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white">
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900">
           {h1}
         </h1>
-        <p class="text-xs sm:text-sm text-slate-400 max-w-2xl">{subtitle}</p>
+        <p class="text-xs sm:text-sm text-slate-600 max-w-2xl">{subtitle}</p>
       </div>
 
       {showUnblockedCta && (
         <a
           href="/unblocked/"
-          class="self-start sm:self-end px-4 py-2 rounded-lg bg-brand-surface hover:bg-slate-800 border border-brand-cyan/40 text-brand-cyan text-xs font-bold uppercase tracking-wider transition-colors shrink-0"
+          class="self-start sm:self-end px-4 py-2 rounded-lg bg-white hover:bg-sky-50 border border-slate-300 hover:border-brand-blue text-slate-800 hover:text-brand-blue text-xs font-bold uppercase tracking-wider transition-colors shadow-sm shrink-0"
         >
           Play Unblocked
         </a>
       )}
     </div>
 
-    <!-- 16:9 Game Viewport -->
-    <div
-      id="game-viewport"
-      class="relative aspect-video w-full bg-black rounded-2xl border-2 border-slate-800 shadow-2xl overflow-hidden group"
-    >
-      <!-- Click-to-Play Cover Overlay -->
-      <div id="game-cover" class="absolute inset-0 flex flex-col items-center justify-center bg-black z-20">
-        <img
-          src={GAME_CONFIG.coverImage}
-          alt={`${h1} gameplay highway preview`}
-          width="1280"
-          height="720"
-          loading="eager"
-          class="absolute inset-0 w-full h-full object-cover opacity-55 transition-transform duration-500 group-hover:scale-105"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/50"></div>
+    <!-- 16:9 Cinema Game Card -->
+    <div class="rounded-2xl bg-white p-2 sm:p-2.5 border border-slate-200 shadow-lg shadow-slate-200/70">
+      <div
+        id="game-viewport"
+        class="relative aspect-video w-full bg-slate-950 rounded-xl overflow-hidden group"
+      >
+        <!-- Click-to-Play Cover Overlay -->
+        <div id="game-cover" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-950 z-20">
+          <img
+            src={GAME_CONFIG.coverImage}
+            alt={`${h1} gameplay highway preview`}
+            width="1280"
+            height="720"
+            loading="eager"
+            class="absolute inset-0 w-full h-full object-cover opacity-65 transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-slate-950/40"></div>
 
-        <div class="relative z-30 text-center space-y-3 px-4">
-          <button
-            id="play-launch-btn"
-            type="button"
-            class="inline-flex items-center justify-center gap-2.5 px-10 py-4 rounded-full bg-brand-yellow hover:bg-white text-black font-black text-lg sm:text-xl uppercase tracking-wider transition-all hover:scale-105 shadow-xl"
-          >
-            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-            <span>Play Now</span>
-          </button>
-          <p class="text-xs font-semibold uppercase tracking-widest text-slate-200">
-            Click to Launch Game • Arrow Keys / WASD + N for Nitro
-          </p>
+          <div class="relative z-30 text-center space-y-3 px-4">
+            <button
+              id="play-launch-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2.5 px-10 py-4 rounded-full bg-brand-blue hover:bg-brand-blue-dark text-white font-extrabold text-lg sm:text-xl uppercase tracking-wider transition-all hover:scale-105 shadow-xl ring-4 ring-white/25"
+            >
+              <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <span>Play Now</span>
+            </button>
+            <p class="text-xs font-semibold uppercase tracking-widest text-white/90 drop-shadow">
+              Click to Start • Arrow Keys / WASD + N for Nitro
+            </p>
+          </div>
         </div>
+
+        <!-- Lazy-Loaded Game Frame Container -->
+        <div id="game-mount" class="hidden w-full h-full"></div>
       </div>
 
-      <!-- Lazy-Loaded Game Frame Container -->
-      <div id="game-mount" class="hidden w-full h-full"></div>
-    </div>
+      <!-- Integrated Toolbar Bar inside Card -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 px-1.5 pb-1">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+          <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[11px] font-semibold text-slate-800">↑ ↓ ← → / WASD</span>
+          <span>Steer</span>
+          <span class="px-2 py-0.5 rounded bg-amber-50 border border-amber-200 font-mono text-[11px] font-semibold text-amber-700">N</span>
+          <span>Nitro</span>
+          <span class="px-2 py-0.5 rounded bg-sky-50 border border-sky-200 font-mono text-[11px] font-semibold text-brand-blue">C</span>
+          <span>Camera</span>
+        </div>
 
-    <!-- Bottom Controls & Quick Keybinds -->
-    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-      <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-400">
-        <span class="px-2 py-1 rounded bg-brand-surface border border-slate-800 text-slate-200">↑ ↓ ← → / WASD</span>
-        <span>Steer &amp; Brake</span>
-        <span class="px-2 py-1 rounded bg-brand-surface border border-slate-800 text-brand-yellow">N</span>
-        <span>Nitro Boost</span>
-        <span class="px-2 py-1 rounded bg-brand-surface border border-slate-800 text-brand-cyan">C</span>
-        <span>Camera</span>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button
-          id="btn-fullscreen"
-          type="button"
-          class="px-3.5 py-2 rounded-lg bg-brand-surface hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-white transition-colors"
-        >
-          Fullscreen
-        </button>
-        <button
-          id="btn-restart"
-          type="button"
-          class="px-3.5 py-2 rounded-lg bg-brand-surface hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-white transition-colors"
-        >
-          Restart
-        </button>
-        <button
-          id="btn-share"
-          type="button"
-          class="px-3.5 py-2 rounded-lg bg-brand-yellow hover:bg-yellow-300 text-xs font-bold text-black transition-colors"
-        >
-          Share
-        </button>
+        <div class="flex items-center gap-2">
+          <button
+            id="btn-fullscreen"
+            type="button"
+            class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold text-slate-800 transition-colors"
+          >
+            Fullscreen
+          </button>
+          <button
+            id="btn-restart"
+            type="button"
+            class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-semibold text-slate-800 transition-colors"
+          >
+            Restart
+          </button>
+          <button
+            id="btn-share"
+            type="button"
+            class="px-3.5 py-1.5 rounded-lg bg-brand-amber hover:bg-amber-600 text-xs font-bold text-white transition-colors"
+          >
+            Share
+          </button>
+        </div>
       </div>
     </div>
   </div>

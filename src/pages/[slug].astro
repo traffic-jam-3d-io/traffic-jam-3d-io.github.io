@@ -64,39 +64,39 @@ const jsonLd = {
     showUnblockedCta={page.showUnblockedCta !== false}
   />
 
-  <div class="max-w-5xl mx-auto px-4 py-12 space-y-12">
+  <div class="max-w-5xl mx-auto px-4 py-12 space-y-10">
     <!-- Main Tailored Content Sections -->
-    <div class="space-y-8">
+    <div class="space-y-6">
       {page.sections.map((sec) => (
-        <section class="p-6 sm:p-8 rounded-2xl bg-brand-surface border border-slate-800 space-y-4">
-          <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight">
+        <section class="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
             {sec.heading}
           </h2>
           {sec.paragraphs.map((p) => (
-            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">{p}</p>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">{p}</p>
           ))}
           {sec.bullets && (
-            <ul class="space-y-2 pt-1 text-sm text-slate-300 list-disc pl-5">
+            <ul class="space-y-2 pt-1 text-sm text-slate-600 list-disc pl-5">
               {sec.bullets.map((b) => (
                 <li>{b}</li>
               ))}
             </ul>
           )}
           {sec.table && (
-            <div class="overflow-x-auto pt-2">
+            <div class="overflow-x-auto pt-2 rounded-xl border border-slate-200">
               <table class="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
-                  <tr class="border-b border-slate-700 bg-brand-dark/70 text-brand-yellow uppercase font-mono text-[11px]">
+                  <tr class="border-b border-slate-200 bg-slate-50 text-slate-700 uppercase font-mono text-[11px]">
                     {sec.table.headers.map((h) => (
                       <th class="py-3 px-4">{h}</th>
                     ))}
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-800 text-slate-300">
+                <tbody class="divide-y divide-slate-200 text-slate-600">
                   {sec.table.rows.map((row) => (
-                    <tr class="hover:bg-slate-800/30">
+                    <tr class="hover:bg-slate-50/70">
                       {row.map((cell, idx) => (
-                        <td class={`py-3 px-4 ${idx === 0 ? 'font-bold text-white' : ''}`}>{cell}</td>
+                        <td class={`py-3 px-4 ${idx === 0 ? 'font-bold text-slate-900' : ''}`}>{cell}</td>
                       ))}
                     </tr>
                   ))}
@@ -110,12 +110,12 @@ const jsonLd = {
 
     <!-- FAQs -->
     <section class="space-y-4">
-      <h2 class="text-xl sm:text-2xl font-black text-white">Frequently Asked Questions</h2>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Frequently Asked Questions</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {page.faqs.map((faq) => (
-          <div class="p-5 rounded-xl bg-brand-surface border border-slate-800 space-y-2">
-            <h3 class="font-bold text-white text-sm sm:text-base">{faq.q}</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">{faq.a}</p>
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base">{faq.q}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">{faq.a}</p>
           </div>
         ))}
       </div>
@@ -123,15 +123,15 @@ const jsonLd = {
 
     <!-- Related Editions & Guides -->
     <section class="space-y-4">
-      <h2 class="text-lg sm:text-xl font-black text-white">More Traffic Jam 3D Editions &amp; Guides</h2>
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">More Traffic Jam 3D Editions &amp; Guides</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {related.map((item) => (
           <a
             href={`/${item.slug}/`}
-            class="p-4 rounded-xl bg-brand-surface border border-slate-800 hover:border-brand-yellow/60 transition-colors space-y-1.5"
+            class="p-4 rounded-2xl bg-white border border-slate-200 hover:border-brand-blue shadow-sm transition-colors space-y-1.5"
           >
-            <div class="text-[11px] font-bold uppercase tracking-wider text-brand-cyan">{item.badge}</div>
-            <div class="font-bold text-white text-sm">{item.h1}</div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-brand-blue">{item.badge}</div>
+            <div class="font-bold text-slate-900 text-sm">{item.h1}</div>
           </a>
         ))}
       </div>

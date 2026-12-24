@@ -4,10 +4,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        'brand-yellow': '#FFD600',
-        'brand-cyan': '#4DE3FF',
-        'brand-dark': '#0D1017',
-        'brand-surface': '#151A23',
+        'brand-blue': '#0284C7',
+        'brand-blue-dark': '#0369A1',
+        'brand-amber': '#F59E0B',
+        'brand-canvas': '#F8FAFC',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
